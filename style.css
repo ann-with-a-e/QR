@@ -38,7 +38,7 @@ body{
     
     letter-spacing: 1.5px;
 }
-button{
+#mode{
     position: absolute;
     top: 25px;
     left: 30px;
@@ -50,12 +50,18 @@ button{
     color: var(--st);
     transition:transform 0.3s ease-in-out;
 }
-button:hover{
-    border-color: 2px dashed var(--acc);
+#mode:hover{
+    border: 2px dashed var(--acc);
     background-color: var(--st);
     color: var(--h);
     transform: translateY(-5px);
 
+}
+.watermark{
+   top: 25px;
+   right: 30px; 
+    position: absolute;
+    color: var(--st);
 }
 .intro{
     color: var(--pt);
@@ -70,4 +76,66 @@ h2{
     background-color: var(--h);
     padding: 2px 4px;
     border-radius: 3px;
+}
+.explanation{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    
+}
+.qr1{
+    padding: 20px;
+    background-color:var(--pt);
+    width: 25vw;
+    aspect-ratio: 1/1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+.qr1 img{
+    position: absolute;
+    
+    
+    object-fit: contain;
+}
+.quiet{
+    transition: filter 0.3s ease-in-out;
+}
+.quiet:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+}
+.data{
+    transition: filter 0.3s ease-in-out;
+}
+.data:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+}
+.qr-text{
+    position: relative;
+    top: -1000px;
+    width: 60vw;
+    border-radius: 12px;
+    background-color: var(--bg);
+    color: var(--st);
+    border: 2px dashed var(--acc);
+    padding: 20px;
+    
+}
+#q-txt{
+    opacity: 0;
+}
+
+    
+.explanation:has(.quiet:hover) #q-txt{
+    opacity: 1;
+    visibility: visible;
+}
+.data{
+    position: absolute;
+    
 }
