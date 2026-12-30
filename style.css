@@ -1,0 +1,59 @@
+@font-face {
+    font-family: "amar";
+    src: url(/Amarante/Amarante-Regular.ttf);
+}
+*{
+    font-family: "amar";
+}
+body{
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+
+:root{
+    color-scheme: light ;
+    --bg: light-dark(#9DBEB8,#0F2931);
+    --pt:light-dark(#194350,#b0dbf5);
+    --st:light-dark(#3E626D,#9DBEB8);
+    --acc:light-dark(#C94A44,#FF8882);
+    --h:light-dark(#FFC2B4,#235362);
+    
+}
+:root.dark{
+    color-scheme: dark;
+}
+.title{
+    max-width: 100vw;
+    max-height: 40vh;
+    background-color: var(--bg);
+    color: var(--pt);
+
+    padding: 9px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    text-align: center;
+    
+    letter-spacing: 1.5px;
+}
+button{
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    padding: 12px;
+    font-size: 20;
+    border-radius: 12px;
+    border: 2px dashed var(--acc);
+    background-color: var(--h);
+    color: var(--st);
+    transition:transform 0.3s ease-in-out;
+}
+button:hover{
+    border-color: 2px deashed var(--acc);
+    background-color: var(--st);
+    color: var(--h);
+    transform: translateY(-5px);
+
+}
