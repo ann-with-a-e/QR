@@ -66,3 +66,72 @@ create.addEventListener("click",()=>{
 
 
 });
+
+const grid=document.getElementById("grid")
+const pattern=[[0,1,0,1,0,0,0,0,0],[0,1,0,0,1,1,1,0,1],[1,0,0,0,0,0,1,0,0],
+[0,1,1,1,0,1,1,1,1],[0,0,0,1,1,1,0,0,1],[1,0,0,1,0,1,0,0,1],
+[1,1,0,1,1,1,1,1,1],[0,1,1,0,0,1,1,0,0],[0,1,0,0,1,1,1,0,1]]
+
+for (let rows=0; rows<9; rows++){
+    for(let col=0; col<9; col++){
+        let binary=pattern[rows][col];
+        let cell=document.createElement("div");
+        cell.dataset.rows=rows;
+        cell.dataset.col=col;
+        if(binary===1){
+            cell.style.backgroundColor="var(--1)";
+        } else {
+            cell.style.backgroundColor="var(--0)";
+
+        }
+        grid.append(cell);
+    }
+}
+function mask(maskType){
+    const all=document.querySelectorAll("#grid div");
+    all.forEach((cell)=>{
+        const r=Number(cell.dataset.rows);
+        const c=Number(cell.dataset.col);
+        const og=pattern[r][c];
+        let flip=false;
+        if (maskType===1){
+            flip=(r+c) % 2 ===0;
+        } else if (maskType===2){
+            flip=r % 2 === 0;
+        } else if (maskType===3){
+            flip=(c) % 3 === 0;
+        } else if (maskType===4){
+            flip=(r+c) % 3 ===0;
+        } else if(maskType===5){
+            flip=(Math.floor(r / 2)+ Math.floor(c / 3))% 2 === 0;
+        } else if(maskType===6){
+            flip=((r * c) %2) + ((r * c) % 3)===0 ;
+        }else if(maskType===7){
+            flip=(((r * c) %2) + ((r * c) % 3)) % 2 === 0;
+        } else if(maskType===8){
+            flip=(((r + c) %2) + ((r * c) % 3)) % 2 ===0;
+        };
+        let final=og;
+        if (flip===true){
+            final=og^1;
+        } else {
+            final=og
+        }
+        if (final===1){
+            cell.style.backgroundColor="var(--1)";
+        } else {
+            cell.style.backgroundColor="var(--0)";
+
+        }
+    })
+};
+const rbtn=document.querySelectorAll(".rbtn");
+rbtn.forEach((btn)=>{
+    btn.addEventListener("click", ()=>{
+        rbtn.forEach((btn)=>{btn.classList.remove("active")});
+        let val=Number(btn.dataset.mask);
+        mask(val);
+        btn.classList.add("active")
+        
+    });
+});

@@ -190,22 +190,34 @@
             <p>Now that you know enough about QR codes to know <i>what</i> they are, let's see <i>how</i> they are. </p>
             <h3>Masking!</h3>
             <p>>We'll begin with the simplest one, but before that let's go over another term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
-            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. </p>
+            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. Below is a mock QR code [9x9]. Each grid is represented by 0 or 1. Try clicking on each of the masking
+            rules to see how they affect the code! We'll also see <i>what</i> they're actually used for! </p>
+            
             <div id="grid"></div>
-            <div class="mask-btn">
-                <button id="rule-1">Rule 1</button>
-                <button id="rule-2">Rule 2</button>
-                <button id="rule-3">Rule 3</button>
-                <button id="rule-4">Rule 4</button>
-                <button id="rule-5">Rule 5</button>
-                <button id="rule-6">Rule 6</button>
-                <button id="rule-7">Rule 7</button>
-                <button id="rule-8">Rule 8</button>
-            </div>
             <div id="mask-info">
+                <div class="r1"><p></p></div>
+                <div class="r2"><p></p></div>
+                <div class="r3"><p></p></div>
+                <div class="r4"><p></p></div>
+                <div class="r5"><p></p></div>
+                <div class="r6"><p></p></div>
+                <div class="r7"><p></p></div>
+                <div class="r8"><p></p></div>
 
             </div>
 
+            <div class="mask-btn">
+                <button data-mask="0" class="rbtn">Original</button>
+                <button data-mask="1" class="rbtn">Rule 1</button>
+                <button data-mask="2" class="rbtn">Rule 2</button>
+                <button data-mask="3"class="rbtn">Rule 3</button>
+                <button data-mask="4" class="rbtn">Rule 4</button>
+                <button data-mask="5"class="rbtn">Rule 5</button>
+                <button data-mask="6"class="rbtn">Rule 6</button>
+                <button data-mask="7"class="rbtn">Rule 7</button>
+                <button data-mask="8"class="rbtn">Rule 8</button>
+            </div>
+            
         </div>
 
     </div>

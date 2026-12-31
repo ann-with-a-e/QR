@@ -427,3 +427,22 @@ td{
 #grid div{
     transition: 0.3s ease-in-out;
 }
+.r1, r2,r3,r4,r5,r6,r7,r8{
+    display: none;
+}
+.rbtn{
+     padding: 12px;
+    font-size: 20;
+    border-radius: 12px;
+    border: 2px dashed var(--acc);
+    background-color: var(--h);
+    color: var(--st);
+    transition:transform 0.3s ease-in-out;}
+
+.rbtn.active{
+    border: 2px dashed var(--acc);
+    background-color: var(--st);
+    color: var(--h);
+    transform: translateY(-5px);
+
+}
