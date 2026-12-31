@@ -95,7 +95,7 @@ h2{
 /*  PARTS OF A QR CODE         */
 .qr1{
     padding: 20px;
-    
+   
     width: 25vw;
     aspect-ratio: 1/1;
     position: relative;
@@ -104,6 +104,7 @@ h2{
     justify-content: center;
     align-items: center;
     margin: 8px;
+    margin-bottom: 150px;
     
 }
 
@@ -152,6 +153,13 @@ h2{
     filter:drop-shadow(0 0 16px var(--acc));
     filter:drop-shadow(0 0 16px var(--acc));
 }
+.finder{
+    transition: filter 0.3s ease-in-out;
+}
+.finder:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow(0 0 16px var(--acc));
+}
 .qr-text{
     position: relative;   
     width: 60vw;
@@ -161,16 +169,32 @@ h2{
     border: 2px dashed var(--acc);
     padding: 20px;
     
+    
 }
 #q-txt{
     display: none;
 
 }
-
     
 .explanation:has(.quiet:hover) #q-txt{
     display: revert;
 }
+#finder-txt{
+    display: none;
+}
+.explanation:has(.finder:hover) #finder-txt{
+    display: revert;
+}
+#form-txt{
+    display: none;
+}
+.explanation:has(.form:hover) #form-txt{
+    display: revert;
+}
+.finder{
+    position: absolute;
+}
+
 .data{
     position: absolute;
     top: 5%;
@@ -191,4 +215,9 @@ h2{
     position: absolute;
     top: 25%;
     left: 14%;
+}
+.qrtxt{
+    position: relative;
+    
+
 }

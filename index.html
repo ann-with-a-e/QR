@@ -28,7 +28,7 @@
             <div class="qr1-border"> 
                 <img class="quiet"  style="left: -100px; top:-100px"src="./images/QR1/quiet (2).png"> 
             </div>                     
-            <img class="form"style="left: -50px; top:-40px" src="./images/QR1/finder.png">              
+            <img class="finder"style="left: -50px; top:-40px" src="./images/QR1/finder.png">              
             <img class="form" style="top: -30px;left: -50px;" src="./images/QR1/form (2).png">
             <img class="form" style="left: -50px; top: -50px;"src="./images/QR1/ver.png">
             <img class="data" src="./images/QR1/data (2).png">
@@ -43,8 +43,21 @@
         </div>
         <div class="qrtxt">
             <div class="qr-text" id="q-txt">
-                <p> This is called the quiet zone! It helps your scanner identify where the QR code begins and ends. Each QR is made up of squares forming a grid.
+                <p> This is called the <span class="h">quiet zone</span>! It helps your scanner identify where the QR code begins and ends. Each QR is made up of squares forming a grid.
                     These squares are called modules, and for the quiet zone to be effective, it must be 4 modules wide on each side
+                </p>
+
+            </div>
+            <div class="qr-text" id="finder-txt">
+                <p> The three concentric squares are called <span class="h">finder patterns</span>. Two of them give the decoder the side, the third the perpendicular-this 
+                    is how the decoder knows which way up the code is. This is why you can sacn a QR code upside down, or inside out (don't ask me how you'll achieve that lol) you'll still
+                    get the same result!
+                </p>
+
+            </div>
+            <div class="qr-text" id="form-txt">
+                <p> These things beside the finder patterns are<span class="h">format information</span>. They show the QR code's error correction level and masking!! We'll go over both soon.
+                    for now, it's enough to know that the former makes sure the code is readable even when damaged and the latter breaks up data patterns that might confuse your decoder!
                 </p>
 
             </div>
