@@ -24,23 +24,30 @@
             </p>
             
         </div>
-        <div class="qr1" >
-            <div class="qr1-border"> 
-                <img class="quiet"  style="left: -100px; top:-100px"src="./images/QR1/quiet (2).png"> 
-            </div>                     
-            <img class="finder"style="left: -50px; top:-40px" src="./images/QR1/finder.png">              
-            <img class="form" style="top: -30px;left: -50px;" src="./images/QR1/form (2).png">
-            <img class="form" style="left: -50px; top: -50px;"src="./images/QR1/ver.png">
-            <img class="data" src="./images/QR1/data (2).png">
-           
-            <img class="align" src="./images/QR1/align.png">
-            <img class="time"  src="./images/QR1/time.png">
+        <div class="qr1-giveup">
+            <div class="qr1" >
+                <div class="qr1-border"> 
+                    <img class="quiet"  style="left: -100px; top:-100px"src="./images/QR1/quiet (2).png"> 
+                </div>                     
+                <img class="finder"style="left: -50px; top:-40px" src="./images/QR1/finder.png">              
+                <img class="form" style="top: -30px;left: -50px;" src="./images/QR1/form (2).png">
+                <img class="ver" style="left: -50px; top: -55px;"src="./images/QR1/ver.png">
+                <img class="data" src="./images/QR1/data (2).png">
             
-            
+                <img class="align" src="./images/QR1/align.png">
+                <img class="time"  src="./images/QR1/time.png">            
+            </div>
+            <div class="giveup">
+                <p>Hovering can be tricky! use these buttons to find the more niche parts</p>
+                <input type="checkbox" id="data-btn" hidden> <label for="data-btn" class="data-btn">VeryClickableButton</label>
+                <input type="checkbox" id="ver-btn" hidden> <label for="ver-btn" class="ver-btn">See button->Click Button</label>
+                <input type="checkbox" id="time-btn" hidden> <label for="time-btn" class="time-btn">I ran out of things to say.Please click me anyway</label>
+                
+                    
+            </div>
 
-            
-            
         </div>
+        
         <div class="qrtxt">
             <div class="qr-text" id="q-txt">
                 <p> This is called the <span class="h">quiet zone</span>! It helps your scanner identify where the QR code begins and ends. Each QR is made up of squares forming a grid.
@@ -61,6 +68,28 @@
                 </p>
 
             </div>
+            <div class="qr-text" id="align-txt">
+                <p> This little concentric square is an<span class="h">alignment pattern</span>. They help correct image distortion, like when a qr code is present on a curved surface!
+                </p>
+
+            </div>
+            <div class="qr-text" id="time-txt">
+                <p> See these alternating black and white squares? They're<span class="h">timing pattern</span>! They behave like a ruler, and tell the decoder the exact size of the modules (the smallest unit of a qr,
+                    ie the grid squares they're made up of) They also help confirm the version of the QR! They are present horizontally and vertically!
+                </p>
+
+            </div>
+            <div class="qr-text" id="ver-txt">
+                <p>  This is<span class="h">version information</span>! A QR can be of any version between 1 to 40, and thesehelp identify the ones from Version 7 and above! 
+                </p>
+
+            </div>
+             <div class="qr-text" id="data-txt">
+                <p>  This is<span class="h">✦the data✦</span> the remaining part of the qr code, the black and white modlules (grid squares) that store your information!! 
+                </p>
+
+            </div>
+
 
         </div>
 
