@@ -152,25 +152,28 @@
                 </table>
                 <img class="qr-art"src="./images/art.jpg">
             </div>
-            <p>SOO now that we know the basic terminology-LETS MAKE SOME QR CODES!! (i bet no one has said it with such enthusiasm before hehehe)</p>
+            <p>SOO now that we know the basic terminology-LETS MAKE SOME QR CODES!! (i bet no one has said it with such enthusiasm before hehehe)<br> Remember the rules about data types! Make sure
+            you have the correct type selected to generate your QR!</p>
         </div>
         <div class="qr-gen">
-            <input type="text"  placeholder="encoding yipee!" id="en-txt">
-            <input type="number" min="0" max="40" placeholder="Version No?" id="version">
-            <select name="Error-Correction Level" id="ecl">
-                <option value="L">low</option>
-                <option value="M">medium</option>
-                <option value="Q">quartile</option>
-                <option value="H">hard</option>
-            </select>
-            <select name="Data Type" id="dt">
-                <option value="Alphanumeric">Alphanumeric</option>
-                <option value="Numeric">Numeric</option>
-                <option value="Byte">Byte</option>
-            </select>
-            <button id="create">Create!</button>
+            <div class="qr-gen-btn">
+                <input type="text"  placeholder="encoding yipee!" id="en-txt">
+                <input type="number" min="0" max="40" placeholder="Version No?" id="version">
+                <select name="Error-Correction Level" id="ecl">
+                    <option value="L">low</option>
+                    <option value="M">medium</option>
+                    <option value="Q">quartile</option>
+                    <option value="H">hard</option>
+                </select>
+                <select name="Data Type" id="dt">
+                    <option value="Alphanumeric">Alphanumeric</option>
+                    <option value="Numeric">Numeric</option>
+                    <option value="Byte">Byte</option>
+                </select>
+                <button id="create">Create!</button>
+            </div>
             <div id="placeHolder"></div>
-
+            
         </div>
         
 

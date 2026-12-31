@@ -38,12 +38,12 @@ modBtn.addEventListener('click',()=>{
         modOutput.innerHTML=`<p>Module size: ${v}</p>`
     }
 })
-/*var typeNumber = 4;
+var typeNumber = 0;
 var errorCorrectionLevel = 'L';
 var qr = qrcode(typeNumber, errorCorrectionLevel);
-qr.addData('Hi!');
+qr.addData('Never gonna give you uppp, never gonna let you downnn, never gonna run arounddd');
 qr.make();
-document.getElementById('placeHolder').innerHTML = qr.createImgTag();*/
+document.getElementById('placeHolder').innerHTML = qr.createSvgTag({scalable:true});
 
 const enTxt=document.getElementById("en-txt");
 const version=document.getElementById("version");
