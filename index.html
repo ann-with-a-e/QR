@@ -21,7 +21,7 @@
             </p>
             <p>QR codes, or <span class="h">quick-response code</span> (don't lie. You did not know that) is a type of a 2D matrix barcode. That's just a fancy way of saying that the white and black squares represent 0 and 1 respectively! These squares are usually
                 contained within a square grid with <span class="h">fiducial markers</span> and processed using <span class="h">Reed-Solomon</span> error correction until the image can be read by your phones. This sounds like nonsense but we'll be going over these terms very soon™. For now,
-                try hovering over the QR code below to learn about its parts!
+                try hovering over the QR code below to learn about its parts! ps-there are seven in total!
             </p>
             
         </div>
@@ -120,6 +120,36 @@
                 <button id="sub-mod">Check the QR type</button>
                 <div id="mod"><p>How large would a Version 37 Module be?</p></div>
 
+            </div>
+
+            <h3>ERROR CORRECTION!</h3>
+            <p>I find this the most interesting part of QR codes. This is what ensures that the QR is readable even when it's partially damaged! There are different levels to this based on how harsh the environment is, but there's a catch-the higher the level reduces the amount of data a user can store OR requires a larger and denser QR. But how does this work?
+                It generates backup mathematical bytes from the original message and distributes it across the grid. If the QR code is ever damaged, it uses this to reconstruct the original data. This is also how artistically rendered QR codes-like the one below-work!
+            </p>
+            <div class="table-art">
+                <table>
+                    <tr>
+                        <th>Level</th>
+                        <th>Codewords restored (approx)</th>
+                    </tr>
+                    <tr>
+                        <td>Level L (low)</td>
+                        <td>7~</td>
+                    </tr>
+                    <tr>
+                        <td>Level M (medium)</td>
+                        <td>15~</td>
+                    </tr>
+                    <tr>
+                        <td>Level Q (quartile)</td>
+                        <td>25~</td>
+                    </tr>
+                    <tr>
+                        <td>Level H (high)</td>
+                        <td>30~</td>
+                    </tr>                
+                </table>
+                <img class="qr-art"src="./images/art.jpg">
             </div>
         </div>
         
