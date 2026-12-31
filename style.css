@@ -359,7 +359,7 @@ td{
 .table-art{
     display: flex;
     flex-direction: row;
-    gap: 20vw;
+    gap: 15vw;
     align-items: center;
     justify-content: center;
 }
