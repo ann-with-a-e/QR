@@ -22,7 +22,7 @@ h3{
     --pt:light-dark(#194350,#b0dbf5);
     --st:light-dark(#3E626D,#9DBEB8);
     --acc:light-dark(#C94A44,#FF8882);
-    --h:light-dark(#FFC2B4,#235362);
+    --h:light-dark(#FFC2B4,#1b3a44);
     
 }
 :root.dark{
@@ -362,4 +362,8 @@ td{
     gap: 15vw;
     align-items: center;
     justify-content: center;
+}
+#placeHolder{
+    width: 200px;
+    height: 200px;
 }

@@ -38,3 +38,31 @@ modBtn.addEventListener('click',()=>{
         modOutput.innerHTML=`<p>Module size: ${v}</p>`
     }
 })
+/*var typeNumber = 4;
+var errorCorrectionLevel = 'L';
+var qr = qrcode(typeNumber, errorCorrectionLevel);
+qr.addData('Hi!');
+qr.make();
+document.getElementById('placeHolder').innerHTML = qr.createImgTag();*/
+
+const enTxt=document.getElementById("en-txt");
+const version=document.getElementById("version");
+const ecl=document.getElementById("ecl");
+const dt=document.getElementById("dt");
+const create=document.getElementById("create");
+const placeholder=document.getElementById("placeHolder");
+
+create.addEventListener("click",()=>{
+    enText=enTxt.value.trim();
+    vers=Number(version.value.trim());
+    ercl=ecl.value;
+    dataT=dt.value;
+    const qr=qrcode(vers, ercl);
+    qr.addData(enText, dataT);
+    qr.make();
+    
+    placeholder.innerHTML=qr.createSvgTag({scalable:true});
+
+
+
+});

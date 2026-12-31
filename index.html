@@ -8,6 +8,7 @@
 </head>
 <body>
     <script src="https://unpkg.com/validator@latest/validator.min.js"></script>
+    <script type="text/javascript" src="qrcode.js"></script>
     <div class="title">
         <button id="mode">Switch Modes!</button>
         <h1>But What are QR Codes <i>Really?</i></h1>
@@ -124,7 +125,7 @@
 
             <h3>ERROR CORRECTION!</h3>
             <p>I find this the most interesting part of QR codes. This is what ensures that the QR is readable even when it's partially damaged! There are different levels to this based on how harsh the environment is, but there's a catch-the higher the level reduces the amount of data a user can store OR requires a larger and denser QR. But how does this work?
-                It generates backup mathematical bytes from the original message and distributes it across the grid. If the QR code is ever damaged, it uses this to reconstruct the original data. This is also how artistically rendered QR codes-like the one below-work!
+                It generates backup <span class="h">mathematical bytes</span> from the original message and <span class="h">distributes</span> it across the <span class="h">grid</span>. If the QR code is ever damaged, it uses this to reconstruct the original data. This is also how artistically rendered QR codes-like the one below-work!
             </p>
             <div class="table-art">
                 <table>
@@ -151,6 +152,25 @@
                 </table>
                 <img class="qr-art"src="./images/art.jpg">
             </div>
+            <p>SOO now that we know the basic terminology-LETS MAKE SOME QR CODES!! (i bet no one has said it with such enthusiasm before hehehe)</p>
+        </div>
+        <div class="qr-gen">
+            <input type="text"  placeholder="encoding yipee!" id="en-txt">
+            <input type="number" min="0" max="40" placeholder="Version No?" id="version">
+            <select name="Error-Correction Level" id="ecl">
+                <option value="L">low</option>
+                <option value="M">medium</option>
+                <option value="Q">quartile</option>
+                <option value="H">hard</option>
+            </select>
+            <select name="Data Type" id="dt">
+                <option value="Alphanumeric">Alphanumeric</option>
+                <option value="Numeric">Numeric</option>
+                <option value="Byte">Byte</option>
+            </select>
+            <button id="create">Create!</button>
+            <div id="placeHolder"></div>
+
         </div>
         
 
