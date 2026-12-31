@@ -97,14 +97,30 @@
         <div class="info-cap">
             <h2>Information Capacity</h2>
             <p>The amount of data that can be represented depends on three things-<span class="h">data type</span> (what characters are you inputing?),<span class="h">error correction level</span> and<span class="h">version</span></p> (the overall dimensions of the symbol)
-            Now, try inputing different data types in the box below! It will return the type of QR needed to encode the data type. Can you spot the pattern? :3c 
+            <br>
+            <h3><u>DATA TYPES!</u></h3>
+            <p>Now, try inputing different data types in the box below! It will return the type of QR needed to encode the data type. Can you spot the pattern? :3c </p>
             <div class="qr-datatbox">
                 <input type="text" id="qr-datat" placeholder="type something here!">
                 <button id="sub-datat">Check the QR type</button>
                 <div id="datat"><p>Hmm what could the type be?</p></div>
 
             </div>
-            
+            <p>You may have learnt about three types of QR codes on the basis of data using this, let's go over them! Numeric is pretty simple to understand-you just need digits from 0-9. The rest have a slight nuance to them. <br>Type <span class="h">"Cocoa Milkshake"</span> into the input! Well, that was binary.
+                But to be true to our enthusiasm about milkshakes, we need to type <span class="h">"COCOA MILKSHAKE"</span>. Huh? How was that alphanumeric, but not the one before? That's because the phrase binary is a little misleading. In this context, it refers to ISO 8859-1 (also called Latin-1, it encodes 191 charachters from ASCII!)
+                Being the smart person you are, you'd then deduce that alphanumeric only accepts capital letters and numbers much like it's name suggests! To which I'd say-no. you're wrong. <br>Try typing <span class="h">"H@I"</span> and <span class="h">"CAD>>>WEBDEV"</span> The thing about alphanumeric is that it accepts a limited set of special characters- 
+                hence why one of those was binary and the other was not.
+            </p>
+            <p>There is another type of data that can be encoded-<span class="h">kanji</span>! The Japanese script. However since you and I BOTH don't have it on your keyboards (i think) we can avoid testing it :]</p>
+            <br>
+            <h3><u>VERSIONS!</u></h3>
+            <p> There are 40 versions of QR codes. This may seem like a lot, but remember that here version does not mean <i>variant</i> it means <span class="h">the size of a module</span> (a module is the smallest square of the QR) There's a really simple formula that we use for this: <br> 4v+17 [where v is any number from 1 to 40]</p> <br>
+            <div class="module-size">
+                <input type="number" id="module-size" placeholder="Input a value for v">
+                <button id="sub-mod">Check the QR type</button>
+                <div id="mod"><p>How large would a Version 37 Module be?</p></div>
+
+            </div>
         </div>
         
 

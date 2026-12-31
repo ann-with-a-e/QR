@@ -23,5 +23,18 @@ dataBtn.addEventListener('click',()=>{
         dataOutput.innerHTML="<p>hold up there, <i>this</i> is not getting encoded (or is it?)</p>"
     }
     
-})
+});
 
+const modSize=document.getElementById("module-size");
+
+const modOutput=document.getElementById("mod");
+const modBtn=document.getElementById("sub-mod");
+modBtn.addEventListener('click',()=>{
+    const modInput=Number(modSize.value.trim());
+    if(modInput>40){
+        modOutput.innerHTML="<p>It has to be a number <i>below</i> 40</p>"
+    } else{
+        const v=(4 * modInput)+17;
+        modOutput.innerHTML=`<p>Module size: ${v}</p>`
+    }
+})

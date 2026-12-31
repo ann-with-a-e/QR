@@ -11,6 +11,10 @@ body{
     overflow-x: hidden;
     overflow-y: scroll;
 }
+h3{
+    color: var(--acc);
+    font-style: underline;
+}
 
 :root{
     color-scheme: light ;
@@ -313,8 +317,9 @@ button:hover{
     color: var(--pt);
     padding: 60px;
     font-size: 1.2rem;
+    gap: 8px;
 }
-.qr-datatbox{
+.qr-datatbox, .module-size{
     padding: 12px;
     font-size: 20;
     border-radius: 12px;
@@ -326,14 +331,15 @@ button:hover{
     justify-content: left;
     gap: 4px;
 }
-#sub-datat{
+#sub-datat,#sub-mod{
     width: 10vw;
 }
 
-#qr-datat{
+#qr-datat,#module-size{
     background-color: var(--pt);
     color: var(--acc);
     padding: 8px;
     border: 2px dashed var(--acc);
     height: 40%;
+    gap: 8px;
 }
