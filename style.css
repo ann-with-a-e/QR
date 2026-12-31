@@ -413,3 +413,17 @@ td{
     width: 100%;
 
 }
+#grid{
+    display: grid;
+    grid-template-columns: repeat(9,1fr);
+    width: 300px;
+    aspect-ratio: 1/1;
+    
+}
+:root{
+    --0:#ffffff;
+    --1:#000000;
+}
+#grid div{
+    transition: 0.3s ease-in-out;
+}

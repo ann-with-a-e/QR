@@ -60,7 +60,7 @@
             <div class="qr-text" id="finder-txt">
                 <p> The three concentric squares are called <span class="h">finder patterns</span>. Two of them give the decoder the side, the third the perpendicular-this 
                     is how the decoder knows which way up the code is. This is why you can sacn a QR code upside down, or inside out (don't ask me how you'll achieve that lol) you'll still
-                    get the same result! They are also called freudian markers :]
+                    get the same result! They are also called fiducial markers :]
                 </p>
 
             </div>
@@ -187,8 +187,24 @@
         </div>
         <div class="info-cap" style="line-height: 1.6;">
             <h3><u>Maths!</u></h3>
-            <p>Now that you know enough about QR codes to know <i>what</i> they are, let's see <i>how</i> they are. Before we get into the math let's go over another term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
+            <p>Now that you know enough about QR codes to know <i>what</i> they are, let's see <i>how</i> they are. </p>
+            <h3>Masking!</h3>
+            <p>>We'll begin with the simplest one, but before that let's go over another term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
             by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. </p>
+            <div id="grid"></div>
+            <div class="mask-btn">
+                <button id="rule-1">Rule 1</button>
+                <button id="rule-2">Rule 2</button>
+                <button id="rule-3">Rule 3</button>
+                <button id="rule-4">Rule 4</button>
+                <button id="rule-5">Rule 5</button>
+                <button id="rule-6">Rule 6</button>
+                <button id="rule-7">Rule 7</button>
+                <button id="rule-8">Rule 8</button>
+            </div>
+            <div id="mask-info">
+
+            </div>
 
         </div>
 
