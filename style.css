@@ -24,6 +24,12 @@ body{
 :root.dark{
     color-scheme: dark;
 }
+
+h2{
+    color: var(--acc);
+    text-decoration: underline wavy;
+}
+/*   HEADER     */
 .title{
     max-width: 100vw;
     max-height: 40vh;
@@ -63,15 +69,14 @@ body{
     position: absolute;
     color: var(--st);
 }
+
+/*   INTRODUCTION          */
 .intro{
     color: var(--pt);
     padding: 60px;
     font-size: 1.2rem;
 }
-h2{
-    color: var(--acc);
-    text-decoration: underline wavy;
-}
+
 .h{
     background-color: var(--h);
     padding: 2px 4px;
@@ -83,11 +88,14 @@ h2{
     justify-content: center;
     align-items: center;
     gap: 24px;
+    padding: 4px;
     
 }
+
+/*  PARTS OF A QR CODE         */
 .qr1{
     padding: 20px;
-    background-color:var(--pt);
+    
     width: 25vw;
     aspect-ratio: 1/1;
     position: relative;
@@ -95,8 +103,11 @@ h2{
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    margin: 8px;
     
 }
+
+
 .qr1 img{
     position: absolute;
     
@@ -105,8 +116,12 @@ h2{
 }
 .quiet{
     transition: filter 0.3s ease-in-out;
+    border: 20px solid var(--bg);
+    background-image: url(./images/QR1/fill.png);
+    background-repeat: repeat ;
 }
 .quiet:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
     filter:drop-shadow(0 0 16px var(--acc));
 }
 .data{
@@ -114,10 +129,31 @@ h2{
 }
 .data:hover{
     filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow(0 0 16px var(--acc));
+}
+.align{
+    transition: filter 0.3s ease-in-out;
+}
+.align:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow(0 0 16px var(--acc));
+}
+.form{
+    transition: filter 0.3s ease-in-out;
+}
+.form:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow(0 0 16px var(--acc));
+}
+.time{
+    transition: filter 0.3s ease-in-out;
+}
+.time:hover{
+    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow(0 0 16px var(--acc));
 }
 .qr-text{
-    position: relative;
-    top: -1000px;
+    position: relative;   
     width: 60vw;
     border-radius: 12px;
     background-color: var(--bg);
@@ -127,15 +163,32 @@ h2{
     
 }
 #q-txt{
-    opacity: 0;
+    display: none;
+
 }
 
     
 .explanation:has(.quiet:hover) #q-txt{
-    opacity: 1;
-    visibility: visible;
+    display: revert;
 }
 .data{
     position: absolute;
+    top: 5%;
+    left: -5%;
     
+}
+.align{
+     position: absolute;
+    top: 3%;
+    left: -15%;
+
+}
+.form{
+    position: absolute;
+    
+}
+.time{
+    position: absolute;
+    top: 25%;
+    left: 14%;
 }
