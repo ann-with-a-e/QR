@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <script src="https://unpkg.com/validator@latest/validator.min.js"></script>
     <div class="title">
         <button id="mode">Switch Modes!</button>
         <h1>But What are QR Codes <i>Really?</i></h1>
@@ -41,7 +42,7 @@
                 <p>Hovering can be tricky! use these buttons to find the more niche parts</p>
                 <input type="checkbox" id="data-btn" hidden> <label for="data-btn" class="data-btn">VeryClickableButton</label>
                 <input type="checkbox" id="ver-btn" hidden> <label for="ver-btn" class="ver-btn">See button->Click Button</label>
-                <input type="checkbox" id="time-btn" hidden> <label for="time-btn" class="time-btn">I ran out of things to say.Please click me anyway</label>
+                <input type="checkbox" id="time-btn" hidden> <label for="time-btn" class="time-btn">I ran out of things to say. Click me anyway</label>
                 
                     
             </div>
@@ -58,7 +59,7 @@
             <div class="qr-text" id="finder-txt">
                 <p> The three concentric squares are called <span class="h">finder patterns</span>. Two of them give the decoder the side, the third the perpendicular-this 
                     is how the decoder knows which way up the code is. This is why you can sacn a QR code upside down, or inside out (don't ask me how you'll achieve that lol) you'll still
-                    get the same result!
+                    get the same result! They are also called freudian markers :]
                 </p>
 
             </div>
@@ -92,6 +93,20 @@
 
 
         </div>
+
+        <div class="info-cap">
+            <h2>Information Capacity</h2>
+            <p>The amount of data that can be represented depends on three things-<span class="h">data type</span> (what characters are you inputing?),<span class="h">error correction level</span> and<span class="h">version</span></p> (the overall dimensions of the symbol)
+            Now, try inputing different data types in the box below! It will return the type of QR needed to encode the data type. Can you spot the pattern? :3c 
+            <div class="qr-datatbox">
+                <input type="text" id="qr-datat" placeholder="type something here!">
+                <button id="sub-datat">Check the QR type</button>
+                <div id="datat"><p>Hmm what could the type be?</p></div>
+
+            </div>
+            
+        </div>
+        
 
     </div>
    

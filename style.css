@@ -289,7 +289,7 @@ button:hover{
 }
 .qrtxt{
     position: relative;
-    min-height: 200px;
+    min-height: 80px;
     
 
 }
@@ -308,4 +308,32 @@ button:hover{
     color: var(--h);
     transform: translateY(-5px);
 
+}
+.info-cap{
+    color: var(--pt);
+    padding: 60px;
+    font-size: 1.2rem;
+}
+.qr-datatbox{
+    padding: 12px;
+    font-size: 20;
+    border-radius: 12px;
+    border: 2px dashed var(--acc);
+    background-color: var(--bg);
+    color: var(--st);
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    gap: 4px;
+}
+#sub-datat{
+    width: 10vw;
+}
+
+#qr-datat{
+    background-color: var(--pt);
+    color: var(--acc);
+    padding: 8px;
+    border: 2px dashed var(--acc);
+    height: 40%;
 }
