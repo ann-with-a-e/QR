@@ -115,7 +115,7 @@
             <p>There is another type of data that can be encoded-<span class="h">kanji</span>! The Japanese script. However since you and I BOTH don't have it on your keyboards (i think) we can avoid testing it :]</p>
             <br>
             <h3><u>VERSIONS!</u></h3>
-            <p> There are 40 versions of QR codes. This may seem like a lot, but remember that here version does not mean <i>variant</i> it means <span class="h">the size of a module</span> (a module is the smallest square of the QR) There's a really simple formula that we use for this: <br> 4v+17 [where v is any number from 1 to 40]</p> <br>
+            <p> There are 40 versions of QR codes. This may seem like a lot, but remember that here version does not mean <i>variant</i> (which is FAR more than what you and 1 can imagine) it means <span class="h">the size of a module</span> (a module is the smallest square of the QR) There's a really simple formula that we use for this: <br> 4v+17 [where v is any number from 1 to 40]</p> <br>
             <div class="module-size">
                 <input type="number" id="module-size" placeholder="Input a value for v">
                 <button id="sub-mod">Check the QR type</button>
@@ -152,7 +152,7 @@
                 </table>
                 <img class="qr-art"src="./images/art.jpg">
             </div>
-            <p>SOO now that we know the basic terminology-LETS MAKE SOME QR CODES!! (i bet no one has said it with such enthusiasm before hehehe)<br> Remember the rules about data types! </p>
+            <p>SOO now that we know the basic terminology-LETS MAKE SOME QR CODES!! (i bet no one has said it with such enthusiasm before lmao) </p>
         </div>
         <div class="qr-gen">
             <div class="qr-gen-btn">
@@ -178,7 +178,7 @@
             <h3><u>Troubleshooting!</u></h3>
         
             <p>I could add code to tell you <i>why</i> your QR code isn't generating, but where's the fun in that? Let's conveniently ignore the fact that I am also lazy. If your QR code isn't updating on clicking create, consider this:<br>
-            1] Is your Data Type correct? Remember that alphanumeric accepts only <span class="h">capital letters, numbers and certain special characters</span>. Unsure which ones? Scroll up to test!<br>
+            1] Is your data type correct? Remember that alphanumeric accepts only <span class="h">capital letters, numbers and certain special characters</span>. Unsure which ones? Scroll up to test!<br>
             2] Look at how many characters you're using. If you left the version number blank it automatically qenerates the lowest possible version of the QR. Else, your version number must be capable enough of <span class="h">storing</span>  your input!<br>
             3] Emojis! Kanji, emojis or text-based emojis like ♥︎ can't be rendered by any data type. Same goes for non-Latin scripts.<br>
             4] The same message doesn't work on a higher correction level? Remember that there's a limited space we can utilise and higher correction levels would result in lesser space for user data! <br>
@@ -189,33 +189,48 @@
             <h3><u>Maths!</u></h3>
             <p>Now that you know enough about QR codes to know <i>what</i> they are, let's see <i>how</i> they are. </p>
             <h3>Masking!</h3>
-            <p>>We'll begin with the simplest one, but before that let's go over another term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
-            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. Below is a mock QR code [9x9]. Each grid is represented by 0 or 1. Try clicking on each of the masking
+            <p>We'll begin with the simplest one, but before that let's go over the term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
+            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. Masking <i>only</i> applies to <span class="h">data modules and error correction modules</span>. Below is a mock QR code [9x9]. Each grid is represented by 0 or 1. Try clicking on each of the masking
             rules to see how they affect the code! We'll also see <i>what</i> they're actually used for! </p>
-            
-            <div id="grid"></div>
-            <div id="mask-info">
-                <div class="r1"><p></p></div>
-                <div class="r2"><p></p></div>
-                <div class="r3"><p></p></div>
-                <div class="r4"><p></p></div>
-                <div class="r5"><p></p></div>
-                <div class="r6"><p></p></div>
-                <div class="r7"><p></p></div>
-                <div class="r8"><p></p></div>
+            <p>Let's try to understand what we're looking at here. With every rule, the QR code seems to change. How? Each rule is a formula, and the coordinates of every square (r,c) are passed through the formula.
+                If the result is zero, we change the colour of that square. Try connecting this to the concept of a XOR gate! It is a type of logic gate that inputs 0 when <span class="h">two inputs are equal OR there are an even number of 1s</span>. Note that mod here is short for  modulo [returns the remainder] </p>
+            <div class="mask-format">
+                <div id="grid"></div>
+                
+                <div class="mask-btn">
+                    <button data-mask="0" class="rbtn">Original</button>
+                    <button data-mask="1" class="rbtn">Rule 1</button>
+                    <button data-mask="2" class="rbtn">Rule 2</button>
+                    <button data-mask="3"class="rbtn">Rule 3</button>
+                    <button data-mask="4" class="rbtn">Rule 4</button>
+                    <button data-mask="5"class="rbtn">Rule 5</button>
+                    <button data-mask="6"class="rbtn">Rule 6</button>
+                    <button data-mask="7"class="rbtn">Rule 7</button>
+                    <button data-mask="8"class="rbtn">Rule 8</button>
+                </div>
+                <div id="mask-info">
+                    <div class="r1" id="r1"><p>Rule 1:<br> This is represented by (row+column) mod 2 ==0 <br> Flips every alternate square! </p></div>
+                    <div class="r2" id="r2"><p>Rule 2:<br> This is represented by (row) mod 2 ==0 <br> Flips every even numbered row!</p></div>
+                    <div class="r3" id="r3"><p>Rule 3:<br> This is represented by (column) mod 3 ==0 <br> Flips every third column!</p></div>
+                    <div class="r4" id="r4"><p>Rule 4:<br> This is represented by (row+column) mod 3 ==0 <br> Flips squares diagonally at spaces of 3!</p></div>
+                    <div class="r5" id="r5"><p>Rule 5:<br> This is represented by (floor(row/2)+floor(column/3)) mod 2 ==0 <br> makes blocks of 2x3 with alternating modules! <br> Floor returns the largest interger less than or equal to the result after division</p></div>
+                    <div class="r6" id="r6"><p>Rule 6:<br> This is represented by ((row*column) mod 2)+((row*column) mod 3) ==0 <br> Flips when (row+col) is a multiple of 6!</p></div>
+                    <div class="r7" id="r7"><p>Rule 7:<br> This is represented by ((row*column) mod 2)+((row*column) mod 3) mod 2 ==0 <br> Flips when rule 6> occurs and the remainder is even!</p></div>
+                    <div class="r8" id="r8"><p>Rule 8:<br> This is represented by (((row+column) mod 2)((row*column) mod 3)) mod 2 ==0 <br> Combines rule 1> with (row*col)mod 3 for seemingly random flips</p></div>
 
+                </div>
             </div>
 
-            <div class="mask-btn">
-                <button data-mask="0" class="rbtn">Original</button>
-                <button data-mask="1" class="rbtn">Rule 1</button>
-                <button data-mask="2" class="rbtn">Rule 2</button>
-                <button data-mask="3"class="rbtn">Rule 3</button>
-                <button data-mask="4" class="rbtn">Rule 4</button>
-                <button data-mask="5"class="rbtn">Rule 5</button>
-                <button data-mask="6"class="rbtn">Rule 6</button>
-                <button data-mask="7"class="rbtn">Rule 7</button>
-                <button data-mask="8"class="rbtn">Rule 8</button>
+            <p>Now that we get the how, let's move on to the why. What's the use of masking rules? The way this works is that each rule when applied to to original, is a potential candidate to be the final output. There are a set of criteria upon which each is judged. Based on this each one is given a <span class="h">penalty</span>
+            The one with the <span class="h">lowest score-wins</span>. While masking <i>itself</i> applies only to data and error correction modules, these penalty rules consider the entire QR code. Look at the rules and scores below-they change for every masking rule applied! </p>
+            <div class="pen-rules">
+                <div id="p1"><p>Condition 1:<br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 <br> Repeat for every column</p></div>
+                
+                <div id="p2"><p>Condition 2:<br> For every 2x2 module, add 3. Make sure to consider overlapping ones as individual penalties. A 3X2 module would get 6! </p></div>
+                <div id="p3"><p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark Add 40.</p></div>
+                <div id="p4"><p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
+                Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. <br> Phew, that was TIRING but you have your score!</p></div>
+
             </div>
             
         </div>

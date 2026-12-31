@@ -4,6 +4,7 @@
 }
 *{
     font-family: "amar";
+    line-height: 1.6rem;
 }
 body{
     margin: 0;
@@ -427,7 +428,7 @@ td{
 #grid div{
     transition: 0.3s ease-in-out;
 }
-.r1, r2,r3,r4,r5,r6,r7,r8{
+.r1, .r2,.r3,.r4,.r5,.r6,.r7,.r8{
     display: none;
 }
 .rbtn{
@@ -446,3 +447,49 @@ td{
     transform: translateY(-5px);
 
 }
+.mask-format{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    gap: 18px;
+
+}
+.mask-btn, #grid{
+    background-color: var(--bg);
+     border-radius: 12px;
+    border: 4px dashed var(--acc);
+    padding: 12px;
+}
+.r1.active, .r2.active,.r3.active,.r4.active,.r5.active,.r6.active,.r7.active,.r8.active{
+    position: relative;   
+    width: 60vw;
+    border-radius: 12px;
+    background-color: var(--bg);
+    color: var(--st);
+    border: 2px dashed var(--acc);
+    padding: 20px;
+    display: revert;
+    
+}
+.pen-rules{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+.pen-rules div{
+    background-color: var(--bg);
+     border-radius: 12px;
+    border: 4px dashed var(--acc);
+    padding: 12px;
+    width: 80vw;
+    gap: 30%;
+}
+.p1,.p2,.p3,.p4{
+    margin-bottom: 15px;
+}
+

@@ -94,22 +94,31 @@ function mask(maskType){
         const c=Number(cell.dataset.col);
         const og=pattern[r][c];
         let flip=false;
+        let no=0;
         if (maskType===1){
             flip=(r+c) % 2 ===0;
+            no=1;
         } else if (maskType===2){
             flip=r % 2 === 0;
+            no=2;
         } else if (maskType===3){
             flip=(c) % 3 === 0;
+            no=3;
         } else if (maskType===4){
             flip=(r+c) % 3 ===0;
+            no=4;
         } else if(maskType===5){
             flip=(Math.floor(r / 2)+ Math.floor(c / 3))% 2 === 0;
+            no=5;
         } else if(maskType===6){
             flip=((r * c) %2) + ((r * c) % 3)===0 ;
+            no=6;
         }else if(maskType===7){
             flip=(((r * c) %2) + ((r * c) % 3)) % 2 === 0;
+            no=7;
         } else if(maskType===8){
             flip=(((r + c) %2) + ((r * c) % 3)) % 2 ===0;
+            no=8;
         };
         let final=og;
         if (flip===true){
@@ -126,12 +135,18 @@ function mask(maskType){
     })
 };
 const rbtn=document.querySelectorAll(".rbtn");
+const rinfo=document.querySelectorAll("#mask-info div")
 rbtn.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
+        
+        rinfo.forEach((div)=>{div.classList.remove("active")});
+
         rbtn.forEach((btn)=>{btn.classList.remove("active")});
         let val=Number(btn.dataset.mask);
         mask(val);
+        const r=document.getElementById("r" + val);
         btn.classList.add("active")
+        r.classList.add("active")
         
     });
 });
