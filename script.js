@@ -349,7 +349,10 @@ howmuch.addEventListener("click",()=>{
     } else if (guessVal>=1000) {
         mssg.textContent="Now you're just mocking me";
 
-    } else {
+    } else if(guessVal>=65 && guessVal<72 || guessVal>=73 && guessVal<80){
+        mssg.textContent="Twinkle twinkle little star, you are close but still so far.";
+
+    }else {
         mssg.textContent="you're not very good at guessing, are you? I could tell";
     }
 })

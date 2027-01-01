@@ -26,6 +26,7 @@ h3{
     --acc:light-dark(#C94A44,#d6827e);
     --h:light-dark(#FFC2B4,#1b3a44);
     --bod:light-dark(#f0e6c5,#253a53);
+    --shd: #B026FF;
     
 }
 body{
@@ -187,50 +188,50 @@ button:hover{
     background-repeat: repeat ;
 }
 .quiet:hover{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .data{
     transition: filter 0.3s ease-in-out;
 }
 .explanation:has(#data-btn:checked) .data{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .ver{
     transition: filter 0.3s ease-in-out;
 }
 .explanation:has(#ver-btn:checked)  .ver{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .align{
     transition: filter 0.3s ease-in-out;
 }
 .align:hover{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .form{
     transition: filter 0.3s ease-in-out;
 }
 .form:hover{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .time{
     transition: filter 0.3s ease-in-out;
 }
 .explanation:has(#time-btn:checked)   .time{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .finder{
     transition: filter 0.3s ease-in-out;
 }
 .finder:hover{
-    filter:drop-shadow(0 0 16px var(--acc));
-    filter:drop-shadow(0 0 16px var(--acc));
+    filter:drop-shadow( 0 0 16px var(--shd));
+    filter:drop-shadow( 0 0 16px var(--shd));
 }
 .qr-text{
     position: relative;   
