@@ -515,3 +515,16 @@ td{
     margin-bottom: 15px;
 }
 
+.spoiler{
+    
+    padding: 2px 4px;
+    border-radius: 3px;
+   
+    color: var(--bg);
+    background-color: var(--bg);
+    transition: 0.3s ease-in-out;
+}
+.spoiler:hover{
+    background-color: var(--h);
+    color: var(--pt);
+}

@@ -82,7 +82,7 @@
 
             </div>
             <div class="qr-text" id="ver-txt">
-                <p>  This is<span class="h">version information</span>! A QR can be of any version between 1 to 40, and thesehelp identify the ones from Version 7 and above! 
+                <p>  This is<span class="h">version information</span>! A QR can be of any version between 1 to 40, and these help identify the ones from Version 7 and above! 
                 </p>
 
             </div>
@@ -115,11 +115,11 @@
             <p>There is another type of data that can be encoded-<span class="h">kanji</span>! The Japanese script. However since you and I BOTH don't have it on your keyboards (i think) we can avoid testing it :]</p>
             <br>
             <h3><u>VERSIONS!</u></h3>
-            <p> There are 40 versions of QR codes. This may seem like a lot, but remember that here version does not mean <i>variant</i> (which is FAR more than what you and 1 can imagine) it means <span class="h">the size of a module</span> (a module is the smallest square of the QR) There's a really simple formula that we use for this: <br> 4v+17 [where v is any number from 1 to 40]</p> <br>
+            <p> There are 40 versions of QR codes. Perhaps you'd think that that number is pretty small, and you'd be right. There are way more than 40 QR codes out in the world-so what gives? You can hover over the spoiler to find out why, but try reasoning it out yourself first!<span class="spoiler">Over here version does not mean <i>variant!</i> Version describes the number of modules (the smallest squares you can find in a QR) across the side of a QR</span>.There's a really simple formula that we use for this: <br> 4v+17 [where v is any number from 1 to 40]</p> <br>
             <div class="module-size">
                 <input type="number" id="module-size" placeholder="Input a value for v">
                 <button id="sub-mod">Check the QR type</button>
-                <div id="mod"><p>How large would a Version 37 Module be?</p></div>
+                <div id="mod"><p>How many modules across the side would a Version 37 have?</p></div>
 
             </div>
 
@@ -222,7 +222,7 @@
             </div>
 
             <p>Now that we get the how, let's move on to the why. What's the use of masking rules? The way this works is that each rule when applied to to original, is a potential candidate to be the final output. There are a set of criteria upon which each is judged. Based on this each one is given a <span class="h">penalty</span>
-            The one with the <span class="h">lowest score-wins</span>. While masking <i>itself</i> applies only to data and error correction modules, these penalty rules consider the entire QR code. Look at the rules and scores below-they change for every masking rule applied! </p>
+            The one with the <span class="h">lowest score-wins</span>. While masking <span class="h"><i>itself</i></span> applies only to data and error correction modules, these penalty rules consider the entire QR code. Look at the rules and scores below-they change for every masking rule applied! </p>
             <div class="pen-rules">
                 <div id="p1">
                     <p>Condition 1:<br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 for each <br> Repeat for every column</p>
@@ -248,6 +248,8 @@
                 </div>
 
             </div>
+            <p>After playing around with this, you might've noticed that none of the masked results actually <i>look</i> like QR codes! But our sandbox is a little misleading-can you figure out why? 
+            <span class="spoiler">Yep, its because masking only applies to data modules and error correction modules-not the entire QR!</span></p>
             
         </div>
         <p>CONGRATULATIONS! You just learnt some pretty heavy stuff there! We're both tired, so let's wrap it up for the day! TYSM for reading all the way through!</p>
