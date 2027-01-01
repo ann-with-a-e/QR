@@ -225,21 +225,21 @@
             The one with the <span class="h">lowest score-wins</span>. While masking <span class="h"><i>itself</i></span> applies only to data and error correction modules, these penalty rules consider the entire QR code. Look at the rules and scores below-they change for every masking rule applied! </p>
             <div class="pen-rules">
                 <div id="p1">
-                    <p>Condition 1:<br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 for each <br> Repeat for every column</p>
+                    <p><u>Condition 1:</u><br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 for each <br> Repeat for every column</p>
                     <p id="fp1"></p>
                 </div>
                 
                 <div id="p2">
-                    <p>Condition 2:<br> For every 2x2 module, add 3. Make sure to consider overlapping ones as individual penalties. A 3X2 module would get 6! </p>
+                    <p><u>Condition 2:</u><br> For every 2x2 module, add 3. Make sure to consider overlapping ones as individual penalties. A 3X2 would get 6! </p>
                     <p id="fp2"></p>
                 </div>
                 <div id="p3">
-                    <p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> Consider our grid. Would this rule still apply? No! Our grid is far too small-this would need a grid of 11 modules. I'm choosing to keep it a 9x9 grid so that we can manually
+                    <p><u>Condition 3:</u><br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> Consider our grid. Would this rule still apply? No! Our grid is far too small-this would need a grid of 11 modules. I'm choosing to keep it a 9x9 grid so that we can manually
                     calculate the penalties and understand it better! (ngl if i saw a 11x11 module and you asked me to do math i'd nope out)</p>
                     <p id="fp3"></p>
                 </div>
                 <div id="p4">
-                    <p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
+                    <p><u>Condition 4:</u><br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
                     Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. </p>
                     <p id="fp4"></p>
                 </div>
@@ -250,11 +250,24 @@
             </div>
             <p>After playing around with this, you might've noticed that none of the masked results actually <i>look</i> like QR codes! But our sandbox is a little misleading-can you figure out why? 
             <span class="spoiler">Yep, its because masking only applies to data modules and error correction modules-not the entire QR!</span></p>
-            
+            <p>Once you've gone over the scores for each masking pattern, try clicking the "Original" button and go over the scores. Unlike uno, we have a clear winner! But what about when a winner is not so clear? Because it's HIGHLY unlikely for this to occur there is not clear tie-breaker specified. Each encoder may choose their own way of dealing with these edge cases and often do so by
+                using the lower mask pattern number! Another edge case could be when the original has a lower penalty than it's masked companions. Would a masking pattern be skipped in that case? No! Masking is always carried out-it is simply the standard.
+
+            </p>
+            <p>But if were jumbling up my data, how is it getting <i>unscrambled??</i> When your decoder scans the QR codes, it finds the information needed to get the original configuration. Each mask pattern is represented by a 3 bit from 000 to 008. The decoder finds this, identifies the pattern and voila! Rick Astley is safe and sound. Try remembering which part of the QR contains this! The 3 bit, not Mr.Astley <span class="spoiler">Nope you're wrong. its the finder pattern!</span></p>
         </div>
         <p>CONGRATULATIONS! You just learnt some pretty heavy stuff there! We're both tired, so let's wrap it up for the day! TYSM for reading all the way through!</p>
+
+        <div class="guess">
+            <p><b>TRADEMARK NOTICE</b> <br> DENSO WAVE INCORPORATED holds the registered trademark on the term "QR Code" </p>
+            <p>Psst-try guessing how many times QR was typed in the making of this:</p>
+            <input type="number" id="guess-box">
+            <button id="howmuch">It couldn't have been that much, right? right?</button>
+            <p id="mssg"></p>
+        </div>
+
         <div class="footer">
-            <p>But...what of the Reed-Solomon error correction? THAT topic is vastly math-heavy, and this guide is meant to go over the basics. I want to do justice to the topic, so I'm probably going to work on it as a seperate explorable! In thhe mainwhile, check these out: <br>
+            <p>But...what of the Reed-Solomon error correction? THAT topic is vastly math-heavy, and this guide is meant to go over the basics. I might make a seperate explorable for it! In thhe mainwhile, check these out for further reading: <br>
             <a href="https://www.thonky.com/qr-code-tutorial">This site :]</a> It provides extremely detailed explanations on everything about QR codes! I refered to it often <br>
             <a href="https://en.wikipedia.org/wiki/QR_code">the holy grail!</a> the wikipedipia page, awesome for light reading! <br>
             <a href="https://github.com/kazuhikoarase/qrcode-generator">this repo</a> I've used it for the QR code generator, and their documentation is insanely clean! Please go leave them a star hehe <br>

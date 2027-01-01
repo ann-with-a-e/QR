@@ -333,3 +333,23 @@ rbtn.forEach((btn)=>{
         
     });
 });
+const guess=document.getElementById("guess-box");
+const howmuch=document.getElementById("howmuch");
+const mssg=document.getElementById("mssg");
+howmuch.addEventListener("click",()=>{
+    const guessVal=Number(guess.value.trim());
+    if (guessVal===72){
+        mssg.textContent="..I do NOT trust you. No cheating was implied!";
+    } else if (guessVal<=0) {
+        mssg.textContent=`You are completely right, I did type it ${guessVal} times!`;
+
+    } else if (guessVal>=100 && guessVal<1000) {
+        mssg.textContent="NOO that's too many";
+
+    } else if (guessVal>=1000) {
+        mssg.textContent="Now you're just mocking me";
+
+    } else {
+        mssg.textContent="you're not very good at guessing, are you? I could tell";
+    }
+})

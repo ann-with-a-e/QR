@@ -503,7 +503,7 @@ td{
     justify-content: center;
     gap: 30px;
 }
-.pen-rules div{
+.pen-rules div,.guess{
     background-color: var(--bg);
      border-radius: 12px;
     border: 4px dashed var(--acc);
@@ -520,11 +520,19 @@ td{
     padding: 2px 4px;
     border-radius: 3px;
    
-    color: var(--bg);
-    background-color: var(--bg);
+    color: var(--st);
+    background-color: var(--st);
     transition: 0.3s ease-in-out;
 }
 .spoiler:hover{
     background-color: var(--h);
     color: var(--pt);
+}
+.guess{
+    width: 60vw;
+    background-color: var(--st);
+    color: var(--h);
+}
+.mask-btn{
+    background-color: var(--st);
 }
