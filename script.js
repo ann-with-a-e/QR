@@ -182,10 +182,50 @@ function pen1(){
     return penalty1
 
 };
+function pen2(){
+    let penalty2=0;
+    const all1=document.querySelectorAll("#grid div");
+    const newGrid=Array.from({length:9},()=>[]);
+    let cellVal=0;
+    all1.forEach((cell)=>{
+        let r=Number(cell.dataset.rows);
+        let c=Number(cell.dataset.col);
+        if(cell.style.backgroundColor==="var(--1)"){
+            
+            cellVal=1;
+            newGrid[r][c]=cellVal;
+        } else{
+            cellVal=0;
+            newGrid[r][c]=cellVal;
+        }
+    });
+    /*og coord (r,c). Then sq relative wld be  */
+    function box(line){
+        for (let newRow=0; newRow<8; newRow++){
+            let row=line[newRow];
+            let nextRow=line[newRow+1];
+            for (let newCol=0; newCol<8; newCol++){
+                let color=row[newCol];
+                if (color===row[newCol+1]){
+                    if (color===nextRow[newCol]){
+                        if(color===nextRow[newCol+1]){
+                            penalty2+=3
+                        };
+                    };
+                };
+            };
+        };
+        
+    };
+    console.table(newGrid);
+    box(newGrid);
+    return penalty2;
+};
 
 const rbtn=document.querySelectorAll(".rbtn");
 const rinfo=document.querySelectorAll("#mask-info div")
 const fp1=document.getElementById("fp1");
+const fp2=document.getElementById("fp2");
 rbtn.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
         
@@ -198,6 +238,8 @@ rbtn.forEach((btn)=>{
         btn.classList.add("active");
         r.classList.add("active");
         fp1.textContent=`Score: ${pen1()}`;
+        fp2.textContent=`Score: ${pen2()}`;
+        console.log(pen2())
         
         
     });
