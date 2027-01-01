@@ -12,12 +12,7 @@ a{
     border-radius: 3px;
     color: var(--pt);
 }
-body{
-    margin: 0;
-    padding: 0;
-    overflow-x: hidden;
-    overflow-y: scroll;
-}
+
 h3{
     color: var(--acc);
     font-style: underline;
@@ -27,10 +22,18 @@ h3{
     color-scheme: light ;
     --bg: light-dark(#9DBEB8,#0F2931);
     --pt:light-dark(#194350,#b0dbf5);
-    --st:light-dark(#3E626D,#9DBEB8);
-    --acc:light-dark(#C94A44,#FF8882);
+    --st:light-dark(#3E626D,#8fada8);
+    --acc:light-dark(#C94A44,#d6827e);
     --h:light-dark(#FFC2B4,#1b3a44);
+    --bod:light-dark(#f0e6c5,#253a53);
     
+}
+body{
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    background-color: var(--bod);
 }
 :root.dark{
     color-scheme: dark;
