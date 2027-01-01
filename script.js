@@ -68,12 +68,13 @@ create.addEventListener("click",()=>{
 });
 
 const grid=document.getElementById("grid")
-const pattern=[[0,1,0,1,0,0,0,0,0],[0,1,0,0,1,1,1,0,1],[1,0,0,0,0,0,1,0,0],
-[0,1,1,1,0,1,1,1,1],[0,0,0,1,1,1,0,0,1],[1,0,0,1,0,1,0,0,1],
-[1,1,0,1,1,1,1,1,1],[0,1,1,0,0,1,1,0,0],[0,1,0,0,1,1,1,0,1]]
+const pattern=[[1,1,1,1,,0,1,1,1,1,0,0],[1,0,0,1,1,1,1,0,1,1,0],[1,0,0,1,0,1,1,1,0,0,1],
+              [1,1,1,1,0,1,1,1,0,0,1],[1,1,1,0,1,1,1,1,1,1,1],[1,1,0,0,1,0,0,1,1,1,0],
+              [0,1,1,1,1,0,0,1,1,1,0],[0,0,0,1,1,1,1,1,0,1,1],[1,1,1,1,0,1,1,0,1,1,1],
+[1,0,1,1,0,0,1,0,1,0,1],[1,1,1,0,1,1,1,0,1,1,1]]
 
-for (let rows=0; rows<9; rows++){
-    for(let col=0; col<9; col++){
+for (let rows=0; rows<11; rows++){
+    for(let col=0; col<11; col++){
         let binary=pattern[rows][col];
         let cell=document.createElement("div");
         cell.dataset.rows=rows;
@@ -137,7 +138,7 @@ function mask(maskType){
 function pen1(){
     let penalty1=0;
     const all1=document.querySelectorAll("#grid div");
-    const newGrid=Array.from({length:9},()=>[]);
+    const newGrid=Array.from({length:11},()=>[]);
     let cellVal=0;
     all1.forEach((cell)=>{
         let r=Number(cell.dataset.rows);
@@ -156,7 +157,7 @@ function pen1(){
         let total=0;
         let count=1;
         let prev=line[0];
-        for (let newCell=1; newCell<9; newCell++){
+        for (let newCell=1; newCell<11; newCell++){
             if (line[newCell]===prev){
                 count+=1;
                 if (count>5){
@@ -172,10 +173,10 @@ function pen1(){
         return total;
     };
     
-    for (let newRow=0; newRow<9; newRow++){
+    for (let newRow=0; newRow<11; newRow++){
         penalty1+=streak(newGrid[newRow]);
     }
-    for (let newCol=0; newCol<9; newCol++){
+    for (let newCol=0; newCol<11; newCol++){
         let cc=newGrid.map(row=>row[newCol]);
         penalty1+=streak(cc);
     }
@@ -185,7 +186,7 @@ function pen1(){
 function pen2(){
     let penalty2=0;
     const all1=document.querySelectorAll("#grid div");
-    const newGrid=Array.from({length:9},()=>[]);
+    const newGrid=Array.from({length:11},()=>[]);
     let cellVal=0;
     all1.forEach((cell)=>{
         let r=Number(cell.dataset.rows);
@@ -201,10 +202,10 @@ function pen2(){
     });
     /*og coord (r,c). Then sq relative wld be  */
     function box(line){
-        for (let newRow=0; newRow<8; newRow++){
+        for (let newRow=0; newRow<10; newRow++){
             let row=line[newRow];
             let nextRow=line[newRow+1];
-            for (let newCol=0; newCol<8; newCol++){
+            for (let newCol=0; newCol<10; newCol++){
                 let color=row[newCol];
                 if (color===row[newCol+1]){
                     if (color===nextRow[newCol]){
@@ -224,7 +225,7 @@ function pen2(){
 function pen4(){
     let penalty4=0;
     const all1=document.querySelectorAll("#grid div");
-    const newGrid=Array.from({length:9},()=>[]);
+    const newGrid=Array.from({length:11},()=>[]);
     let cellVal=0;
     let dark=0;
     all1.forEach((cell)=>{
@@ -241,7 +242,7 @@ function pen4(){
     });
     function four(){
         console.log(dark)
-        let total=81;
+        let total=121;
         let percent=(dark / total) * 100;
         console.log(percent)
         let lmulti= (Math.floor(percent / 5)*5);

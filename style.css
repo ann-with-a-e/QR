@@ -438,8 +438,8 @@ td{
 }
 #grid{
     display: grid;
-    grid-template-columns: repeat(9,1fr);
-    width: 300px;
+    grid-template-columns: repeat(11,1fr);
+    width: 400px;
     aspect-ratio: 1/1;
     
 }
