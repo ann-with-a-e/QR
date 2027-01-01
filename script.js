@@ -221,11 +221,54 @@ function pen2(){
     box(newGrid);
     return penalty2;
 };
+function pen4(){
+    let penalty4=0;
+    const all1=document.querySelectorAll("#grid div");
+    const newGrid=Array.from({length:9},()=>[]);
+    let cellVal=0;
+    let dark=0;
+    all1.forEach((cell)=>{
+        let r=Number(cell.dataset.rows);
+        let c=Number(cell.dataset.col);
+        if(cell.style.backgroundColor==="var(--1)"){
+            dark+=1;
+            cellVal=1;
+            newGrid[r][c]=cellVal;
+        } else{
+            cellVal=0;
+            newGrid[r][c]=cellVal;
+        }
+    });
+    function four(){
+        console.log(dark)
+        let total=81;
+        let percent=(dark / total) * 100;
+        console.log(percent)
+        let lmulti= (Math.floor(percent / 5)*5);
+        let umulti=lmulti + 5;
+        let umod=Math.abs(50 - umulti);
+        let lmod=Math.abs(50 - lmulti);
+        let lFinal=lmod / 5;
+        let uFinal=umod / 5;
+        if (lFinal<uFinal){
+            let final=lFinal * 10;
+            penalty4=final;
+        } else {
+            let final= uFinal * 10;
+            penalty4=final;
+        }
+
+    }
+    four();
+    return penalty4;
+};
 
 const rbtn=document.querySelectorAll(".rbtn");
 const rinfo=document.querySelectorAll("#mask-info div")
 const fp1=document.getElementById("fp1");
 const fp2=document.getElementById("fp2");
+const fp4=document.getElementById("fp4");
+const fp5=document.getElementById("fp5");
 rbtn.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
         
@@ -236,10 +279,16 @@ rbtn.forEach((btn)=>{
         mask(val);
         const r=document.getElementById("r" + val);
         btn.classList.add("active");
-        r.classList.add("active");
+        if (r) {
+            r.classList.add("active")
+        }
         fp1.textContent=`Score: ${pen1()}`;
         fp2.textContent=`Score: ${pen2()}`;
-        console.log(pen2())
+        fp4.textContent=`Score: ${pen4()}`;
+        /*console.log(pen2());*/
+        console.log(pen4());
+        let final=Number(pen1())+Number(pen2())+Number(pen4());
+        fp5.textContent=`Score: ${final}`;
         
         
     });

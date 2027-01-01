@@ -233,10 +233,19 @@
                     <p>Condition 2:<br> For every 2x2 module, add 3. Make sure to consider overlapping ones as individual penalties. A 3X2 module would get 6! </p>
                     <p id="fp2"></p>
                 </div>
-                <div id="p3"><p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark Add 40.</p></div>
-                <div id="p4"><p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
-                Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. <br> Phew, that was TIRING but you have your score!</p></div>
-                <div id="p5">Finally, add the scores of all submissions.</div>
+                <div id="p3">
+                    <p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> Consider our grid. Would this rule still apply? No! Our grid is far too small-this would need a grid of 11 modules. I'm choosing to keep it a 9x9 grid so that we can manually
+                    calculate the penalties and understand it better! (ngl if i saw a 11x11 module and you asked me to do math i'd nope out)</p>
+
+                </div>
+                <div id="p4">
+                    <p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
+                    Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. </p>
+                    <p id="fp4"></p>
+                </div>
+                <div >Finally, add the scores of all submissions.
+                    <p id="fp5"></p>
+                </div>
 
             </div>
             
