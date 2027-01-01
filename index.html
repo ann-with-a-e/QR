@@ -190,7 +190,7 @@
             <p>Now that you know enough about QR codes to know <i>what</i> they are, let's see <i>how</i> they are. </p>
             <h3>Masking!</h3>
             <p>We'll begin with the simplest one, but before that let's go over the term really quick:<span class="h">masking</span> flips light and dark modules so scanners can read the QR code without getting confused
-            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. Masking <i>only</i> applies to <span class="h">data modules and error correction modules</span>. Below is a mock QR code [9x9]. Each grid is represented by 0 or 1. Try clicking on each of the masking
+            by the large blocks or false corners it finds. It uses one of the eight standard mathematical expressions for this. Masking <i>only</i> applies to <span class="h">data modules and error correction modules</span>. Below is a mock QR code [11x11]. Each grid is represented by 0 or 1. Try clicking on each of the masking
             rules to see how they affect the code! We'll also see <i>what</i> they're actually used for! </p>
             <p>Let's try to understand what we're looking at here. With every rule, the QR code seems to change. How? Each rule is a formula, and the coordinates of every square (r,c) are passed through the formula.
                 If the result is zero, we change the colour of that square. Try connecting this to the concept of a XOR gate! It is a type of logic gate that inputs 0 when <span class="h">two inputs are equal OR there are an even number of 1s</span>. Note that mod here is short for  modulo [returns the remainder] </p>
@@ -236,14 +236,14 @@
                 <div id="p3">
                     <p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> Consider our grid. Would this rule still apply? No! Our grid is far too small-this would need a grid of 11 modules. I'm choosing to keep it a 9x9 grid so that we can manually
                     calculate the penalties and understand it better! (ngl if i saw a 11x11 module and you asked me to do math i'd nope out)</p>
-
+                    <p id="fp3"></p>
                 </div>
                 <div id="p4">
                     <p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
                     Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. </p>
                     <p id="fp4"></p>
                 </div>
-                <div >Finally, add the scores of all submissions.
+                <div id="p5">Finally, add the scores of all submissions.
                     <p id="fp5"></p>
                 </div>
 

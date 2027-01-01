@@ -69,7 +69,7 @@ create.addEventListener("click",()=>{
 
 const grid=document.getElementById("grid")
 const pattern=[[1,1,1,1,,0,1,1,1,1,0,0],[1,0,0,1,1,1,1,0,1,1,0],[1,0,0,1,0,1,1,1,0,0,1],
-              [1,1,1,1,0,1,1,1,0,0,1],[1,1,1,0,1,1,1,1,1,1,1],[1,1,0,0,1,0,0,1,1,1,0],
+              [1,1,1,1,0,1,1,1,0,0,1],[1,1,1,0,1,1,1,1,1,1,1],[1,0,1,1,1,0,1,0,0,0,0],
               [0,1,1,1,1,0,0,1,1,1,0],[0,0,0,1,1,1,1,1,0,1,1],[1,1,1,1,0,1,1,0,1,1,1],
 [1,0,1,1,0,0,1,0,1,0,1],[1,1,1,0,1,1,1,0,1,1,1]]
 
@@ -222,6 +222,43 @@ function pen2(){
     box(newGrid);
     return penalty2;
 };
+function pen3(){
+    let penalty3=0;
+    const all1=document.querySelectorAll("#grid div");
+    const newGrid=Array.from({length:11},()=>[]);
+    let cellVal=0;
+    let dark=0;
+    all1.forEach((cell)=>{
+        let r=Number(cell.dataset.rows);
+        let c=Number(cell.dataset.col);
+        if(cell.style.backgroundColor==="var(--1)"){
+            dark+=1;
+            cellVal=1;
+            newGrid[r][c]=cellVal;
+        } else{
+            cellVal=0;
+            newGrid[r][c]=cellVal;
+        }
+    });
+    const typeA="1,0,1,1,1,0,1,0,0,0,0";
+    const typeB="0,0,0,0,1,0,1,1,1,0,1";
+    function check(line){
+        for (let x=0; x<=line.length - 11; x++){
+            let trial=line.slice(x, x+11).join(",");
+            if (trial === typeA || trial===typeB){
+                penalty3+=40;
+            }
+        }
+    }
+    for (let newRow=0; newRow<11; newRow++){
+        check(newGrid[newRow]);
+    };
+    for (let newCol=0; newCol<11; newCol++){
+        let cc= newGrid.map(row=>row[newCol]);
+        check(cc);
+    };
+    return penalty3;
+}
 function pen4(){
     let penalty4=0;
     const all1=document.querySelectorAll("#grid div");
@@ -268,6 +305,7 @@ const rbtn=document.querySelectorAll(".rbtn");
 const rinfo=document.querySelectorAll("#mask-info div")
 const fp1=document.getElementById("fp1");
 const fp2=document.getElementById("fp2");
+const fp3=document.getElementById("fp3");
 const fp4=document.getElementById("fp4");
 const fp5=document.getElementById("fp5");
 rbtn.forEach((btn)=>{
@@ -285,6 +323,7 @@ rbtn.forEach((btn)=>{
         }
         fp1.textContent=`Score: ${pen1()}`;
         fp2.textContent=`Score: ${pen2()}`;
+        fp3.textContent=`Score: ${pen3()}`;
         fp4.textContent=`Score: ${pen4()}`;
         /*console.log(pen2());*/
         console.log(pen4());
