@@ -134,8 +134,58 @@ function mask(maskType){
         }
     })
 };
+function pen1(){
+    let penalty1=0;
+    const all1=document.querySelectorAll("#grid div");
+    const newGrid=Array.from({length:9},()=>[]);
+    let cellVal=0;
+    all1.forEach((cell)=>{
+        let r=Number(cell.dataset.rows);
+        let c=Number(cell.dataset.col);
+        if(cell.style.backgroundColor==="var(--1)"){
+            
+            cellVal=1;
+            newGrid[r][c]=cellVal;
+        } else{
+            cellVal=0;
+            newGrid[r][c]=cellVal;
+        }
+    });
+    /*define function streak=check if prev color is same->add 1->if len >=5 add 3. apply for rows and columns */
+    function streak(line){
+        let total=0;
+        let count=1;
+        let prev=line[0];
+        for (let newCell=1; newCell<9; newCell++){
+            if (line[newCell]===prev){
+                count+=1;
+                if (count>5){
+                    total+=1;
+                } else if (count===5){
+                    total+=3
+                }
+            } else{
+                prev=line[newCell];
+                count=1;
+            };
+        };
+        return total;
+    };
+    
+    for (let newRow=0; newRow<9; newRow++){
+        penalty1+=streak(newGrid[newRow]);
+    }
+    for (let newCol=0; newCol<9; newCol++){
+        let cc=newGrid.map(row=>row[newCol]);
+        penalty1+=streak(cc);
+    }
+    return penalty1
+
+};
+
 const rbtn=document.querySelectorAll(".rbtn");
 const rinfo=document.querySelectorAll("#mask-info div")
+const fp1=document.getElementById("fp1");
 rbtn.forEach((btn)=>{
     btn.addEventListener("click", ()=>{
         
@@ -145,8 +195,10 @@ rbtn.forEach((btn)=>{
         let val=Number(btn.dataset.mask);
         mask(val);
         const r=document.getElementById("r" + val);
-        btn.classList.add("active")
-        r.classList.add("active")
+        btn.classList.add("active");
+        r.classList.add("active");
+        fp1.textContent=`Score: ${pen1()}`;
+        
         
     });
 });

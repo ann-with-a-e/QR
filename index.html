@@ -224,12 +224,16 @@
             <p>Now that we get the how, let's move on to the why. What's the use of masking rules? The way this works is that each rule when applied to to original, is a potential candidate to be the final output. There are a set of criteria upon which each is judged. Based on this each one is given a <span class="h">penalty</span>
             The one with the <span class="h">lowest score-wins</span>. While masking <i>itself</i> applies only to data and error correction modules, these penalty rules consider the entire QR code. Look at the rules and scores below-they change for every masking rule applied! </p>
             <div class="pen-rules">
-                <div id="p1"><p>Condition 1:<br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 <br> Repeat for every column</p></div>
+                <div id="p1">
+                    <p>Condition 1:<br> Check each row. If 5 successive modules have the same colour, add 3. <br> If there are more after the first, add 1 for each <br> Repeat for every column</p>
+                    <p id="fp1"></p>
+                </div>
                 
                 <div id="p2"><p>Condition 2:<br> For every 2x2 module, add 3. Make sure to consider overlapping ones as individual penalties. A 3X2 module would get 6! </p></div>
                 <div id="p3"><p>Condition 3:<br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark Add 40.</p></div>
                 <div id="p4"><p>Condition 4:<br>Count the total modules <br> Calculate the dark modules <br> Calculate their percent <br> Find the next and previous multiple of 5 for this [ex-46: next multiple-50, prev multiple-45]<br>
                 Subtract 50 and take the absolute value of each <br> Divide each by 5 <br> Take the smallest of both and multiply 10. <br> Phew, that was TIRING but you have your score!</p></div>
+                <div id="p5">Finally, add the scores of all submissions.</div>
 
             </div>
             
