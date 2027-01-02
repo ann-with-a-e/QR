@@ -234,7 +234,7 @@
                     <p id="fp2"></p>
                 </div>
                 <div id="p3">
-                    <p><u>Condition 3:</u><br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> Consider our grid. Would this rule still apply? No! Our grid is far too small-this would need a grid of 11 modules. I'm choosing to keep it a 9x9 grid so that we can manually
+                    <p><u>Condition 3:</u><br>This looks for 4 consecutive light modules on any side of the following pattern: dark-light-dark-dark-dark-light-dark <br> Add 40.<br> 
                     calculate the penalties and understand it better! (ngl if i saw a 11x11 module and you asked me to do math i'd nope out)</p>
                     <p id="fp3"></p>
                 </div>
@@ -254,7 +254,8 @@
                 using the lower mask pattern number! Another edge case could be when the original has a lower penalty than it's masked companions. Would a masking pattern be skipped in that case? No! Masking is always carried out-it is simply the standard.
 
             </p>
-            <p>But if were jumbling up my data, how is it getting <i>unscrambled??</i> When your decoder scans the QR codes, it finds the information needed to get the original configuration. Each mask pattern is represented by a 3 bit from 000 to 008. The decoder finds this, identifies the pattern and voila! Rick Astley is safe and sound. Try remembering which part of the QR contains this! The 3 bit, not Mr.Astley <span class="spoiler">Nope you're wrong. its the finder pattern!</span></p>
+            <p>But if were jumbling up my data, how is it getting <i>unscrambled??</i> When your decoder scans the QR codes, it finds the information needed to get the original configuration. Each mask pattern is represented by a 3 bit from 000 to 008. The decoder finds this, identifies the pattern and voila! Rick Astley is safe and sound. Try remembering which part of the QR contains this! The 3 bit, not Mr.Astley <span class="spoiler">Nope you're wrong. its the finder pattern!</span> Consider this: out of all our penalties, one stood out as much more harsh than the others. Can you 
+            try relating both these concepts? <span class="spoiler">The pattern that penalty 3 punishes is an imitation of our finder pattern! If present in a QR code, it can confuse our decoder.</span></p>
         </div>
         <p>CONGRATULATIONS! You just learnt some pretty heavy stuff there! We're both tired, so let's wrap it up for the day! TYSM for reading all the way through!</p>
 
