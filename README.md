@@ -9,7 +9,8 @@ about 5+ minutes of interactive learning!
 
 OR use this QR [be warned that the site is not mobile friendly]
 
-<img width="422" height="410" alt="Screenshot 2027-01-01 203712" src="https://github.com/user-attachments/assets/bbe14ec9-b921-4679-ab9c-0026d4aa4f8f" />
+<img width="231" height="227" alt="image" src="https://github.com/user-attachments/assets/4d90a82a-e7b0-4674-8b0a-547553692f5b" />
+
 
 
 
